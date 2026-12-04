@@ -267,7 +267,7 @@ void assert_failed(uint8_t *file, uint32_t line)
 {
 }
 
-#endif<img width="960" height="1280" alt="WhatsApp Image 2026-10-31 at 9 25 19 AM" src="https://github.com/user-attachments/assets/48324c7f-98d8-49a5-8efd-e3b0e58a347d" />
+
 
 
 ```
