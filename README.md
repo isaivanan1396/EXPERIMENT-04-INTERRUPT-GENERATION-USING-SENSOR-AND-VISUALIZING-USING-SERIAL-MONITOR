@@ -153,8 +153,14 @@ int main(void)
 
     while (1)
     {
-        printf("Saveetha Engineering College\n");
-        HAL_Delay(500);
+    }
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_4) == 1)
+    {
+        printf("Interrupt Generated\n");
     }
 }
 
@@ -176,9 +182,12 @@ void SystemClock_Config(void)
         Error_Handler();
     }
 
-    RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK3 | RCC_CLOCKTYPE_HCLK
-                                | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1
-                                | RCC_CLOCKTYPE_PCLK2;
+    RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK3 |
+                                  RCC_CLOCKTYPE_HCLK |
+                                  RCC_CLOCKTYPE_SYSCLK |
+                                  RCC_CLOCKTYPE_PCLK1 |
+                                  RCC_CLOCKTYPE_PCLK2;
+
     RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_MSI;
     RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
     RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
@@ -228,7 +237,19 @@ static void MX_USART2_UART_Init(void)
 
 static void MX_GPIO_Init(void)
 {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+    __HAL_RCC_GPIOB_CLK_ENABLE();
     __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitStruct.Pin = GPIO_PIN_4;
+    GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+    GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+    HAL_NVIC_SetPriority(EXTI4_IRQn, 0, 0);
+    HAL_NVIC_EnableIRQ(EXTI4_IRQn);
 }
 
 void Error_Handler(void)
@@ -241,10 +262,14 @@ void Error_Handler(void)
 }
 
 #ifdef USE_FULL_ASSERT
+
 void assert_failed(uint8_t *file, uint32_t line)
 {
 }
-#endif
+
+#endif<img width="960" height="1280" alt="WhatsApp Image 2026-10-31 at 9 25 19 AM" src="https://github.com/user-attachments/assets/48324c7f-98d8-49a5-8efd-e3b0e58a347d" />
+
+
 ```
 
 
@@ -254,7 +279,11 @@ void assert_failed(uint8_t *file, uint32_t line)
 <img width="1920" height="1080" alt="Screenshot (674)" src="https://github.com/user-attachments/assets/896422b8-8c37-4eb5-98fc-39bc796a740c" />
 
  <img width="1920" height="1080" alt="Screenshot (673)" src="https://github.com/user-attachments/assets/c5d3e7a5-9625-4830-92c3-6af7b78bf488" />
- ## Circuit board :
+
+## Circuit board :
+<img width="960" height="1280" alt="WhatsApp Image 2026-10-31 at 9 25 19 AM" src="https://github.com/user-attachments/assets/4fb1d93f-c05f-4e75-b454-77caba5893e7" />
+
+
  
  
  
